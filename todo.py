@@ -19,5 +19,5 @@ def overdue(tasks, now=None):
 def due_soon(tasks, now=None, hours=24):
     """Tasks not done that are due within the next `hours` hours."""
     now = now or datetime.now(UTC)
-    soon = now + timedelta(days=hours)
+    soon = now + timedelta(hours=hours)
     return [t for t in tasks if not t["done"] and t["due"] is not None and now <= t["due"] <= soon]
