@@ -4,5 +4,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - run: ls -la
-      - run: python3 -m pytest
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest
