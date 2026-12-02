@@ -1,5 +1,7 @@
 """A small to-do list: add tasks, and find the ones that are overdue."""
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
+
+UTC = timezone.utc  # datetime.UTC is new in Python 3.11
 
 
 def add(tasks, title, due=None):
