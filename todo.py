@@ -1,5 +1,5 @@
 """A small to-do list: add tasks, and find the ones that are overdue."""
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 
 def add(tasks, title, due=None):
@@ -14,3 +14,10 @@ def overdue(tasks, now=None):
     """Tasks not done whose due time has passed."""
     now = now or datetime.now(UTC)
     return [t for t in tasks if not t["done"] and t["due"] is not None and t["due"] < now]
+
+
+def due_soon(tasks, now=None, hours=24):
+    """Tasks not done that are due within the next `hours` hours."""
+    now = now or datetime.now(UTC)
+    soon = now + timedelta(hours=hours)
+    return [t for t in tasks if not t["done"] and t["due"] is not None and now <= t["due"] <= soon]

@@ -2,7 +2,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from todo import add, overdue
+from todo import add, due_soon, overdue
 
 NOW = datetime(2026, 12, 1, 9, 0, tzinfo=UTC)
 
@@ -24,3 +24,10 @@ def test_overdue_finds_late_tasks():
     add(tasks, "Back up the database", due=NOW + timedelta(days=1))
     add(tasks, "Read the docs")
     assert [t["title"] for t in overdue(tasks, NOW)] == ["Pay the invoice"]
+
+
+def test_due_soon_looks_one_day_ahead():
+    tasks = []
+    add(tasks, "Back up the database", due=NOW + timedelta(hours=3))
+    add(tasks, "Renew the domain", due=NOW + timedelta(days=5))
+    assert [t["title"] for t in due_soon(tasks, NOW)] == ["Back up the database"]
