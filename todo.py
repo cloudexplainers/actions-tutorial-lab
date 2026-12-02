@@ -13,4 +13,4 @@ def add(tasks, title, due=None):
 def overdue(tasks, now=None):
     """Tasks not done whose due time has passed."""
     now = now or datetime.now(UTC)
-    return [t for t in tasks if not t["done"] and t["due"] is not None and t["due"] > now]
+    return [t for t in tasks if not t["done"] and t["due"] is not None and t["due"] < now]
